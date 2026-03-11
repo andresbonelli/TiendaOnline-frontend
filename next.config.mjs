@@ -1,13 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: process.env.NODE_ENV === "development",
+
   images: {
     remotePatterns: [
       {
-        hostname: "vocal-nelie-andresbonelli-1d085aa1.koyeb.app"
+        protocol: "https",
+        hostname: process.env.NEXT_PUBLIC_API_URL ?? "127.0.0.1",
       },
       {
-        hostname: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000",
+        protocol: "http",
+        hostname: "127.0.0.1",
+      },
+      {
+        protocol: "https",
+        hostname: "vocal-nelie-andresbonelli-1d085aa1.koyeb.app",
+      },
+      {
+        protocol: "https",
+        hostname: "proyecto-final-frontend-navy.vercel.app/",
       },
       {
         hostname: "acdn.mitiendanube.com",

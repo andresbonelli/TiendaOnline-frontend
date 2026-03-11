@@ -17,11 +17,13 @@
 - Como usuario registrado (comprador):
   - Crear una cuenta distinguida tanto por nombre de usuario como e-mail.
   - Modificar datos personales (Nombre, apellido y lista de domicilios de envío), persistente en base de datos.
+  - Cargar foto de perfil
   - Completar una compra en un simulacro de pago exitoso.
   - Ver historial de compras con detalle de fecha y productos, persistente en base de datos.
 - Como usuario empleado (vendedor):
   - Acceder a ruta protegida panel de administrador.
   - Crear, editar, eliminar productos.
+  - Cargar imagen de producto.
   - Ver lista de productos y estadísticas básicas de ventas (filtrado unicamente a sus productos creados).
 - Como usuario administrador:
   - Todos los privilegios de empleado.
@@ -45,6 +47,7 @@
 
 - Node.js (v18.x +)
 - npm (v10.x +)
+- MongoDB Atlas (DBaaS)
 
 ## Instalación
 
@@ -73,7 +76,7 @@ touch .env.local
 echo '.env.local' >> .gitignore
 ```
 
-5. Añadir variables de entorno a `.env.local`:
+5. Añadir variables de entorno a `.env.local` (ver `.env.example`):
 <details>
 <summary>(ver variables)</summary>
 
@@ -93,7 +96,7 @@ npm run dev
 
 > Navegar a la App expuesta en [http://localhost:3000](http://localhost:3000)
 
-## Despliegue demo: https://proyecto-final-frontend-navy.vercel.app/
+## Despliegue demo: https://andresbonelli-ecommerce.vercel.app
 
 ### Usuario administrador de prueba:
 <details>
