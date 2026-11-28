@@ -2,11 +2,12 @@
 
 import { contact } from "@/actions/contact";
 import EmailIcon from "../../icons/Email";
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import Loader from "../../loader";
 
 export default function ContactForm({ userEmail }: { userEmail?: string }) {
-  const [state, action] = useFormState(contact, undefined);
+  const [state, action] = useActionState(contact, undefined);
 
   return (
     <form action={action} className="flex flex-col gap-3 mt-5">

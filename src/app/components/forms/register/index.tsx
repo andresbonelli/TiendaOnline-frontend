@@ -1,7 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
-import { useState } from "react";
+import { useFormStatus } from "react-dom";
+import { useState, useActionState } from "react";
 import { signup } from "@/actions/auth";
 import UserIcon from "../../icons/User";
 import EmailIcon from "../../icons/Email";
@@ -10,7 +10,7 @@ import LockIcon from "../../icons/Lock";
 import Loader from "../../loader";
 
 export function RegisterForm() {
-  const [state, action] = useFormState(signup, undefined);
+  const [state, action] = useActionState(signup, undefined);
   const [showPassword, setShowPassword] = useState(false);
 
   return (

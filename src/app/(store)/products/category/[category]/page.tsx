@@ -1,11 +1,12 @@
 import ProductGridSection from "@/app/components/sections/product_grid";
 
-export default function ProductCategory({
+export default async function ProductCategory({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }) {
+  const { category } = await params;
   return (
-    <ProductGridSection query={{ filter: `category=${params.category}` }} />
+    <ProductGridSection query={{ filter: `category=${category}` }} />
   );
 }

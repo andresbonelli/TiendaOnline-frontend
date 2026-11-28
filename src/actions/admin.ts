@@ -11,7 +11,7 @@ import {
 import { cookies } from "next/headers";
 
 export async function getAdminProducts(session: UserFromDB) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   const userID = session?.id;
   try {
     const res = await api.get(
@@ -44,7 +44,7 @@ export async function getAdminProducts(session: UserFromDB) {
   }
 }
 export async function getAdminOrders(session: UserFromDB) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   const userID = session?.id;
   try {
     const res = await api.get(
@@ -78,7 +78,7 @@ export async function getAdminOrders(session: UserFromDB) {
   }
 }
 export async function getAdminUsers(): Promise<UserFromDB | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.get("/api/Users/?limit=100&projection=address%3D0", {
       headers: {
@@ -105,7 +105,7 @@ export async function getAdminUsers(): Promise<UserFromDB | any> {
 export async function createProduct(
   product: ProductDto
 ): Promise<ProductFromDB | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.post("/api/products", product, {
       headers: {
@@ -129,7 +129,7 @@ export async function editProduct(
   id: string,
   product: ProductDto
 ): Promise<ProductFromDB | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.patch(`/api/products/${id}`, product, {
       headers: {
@@ -151,7 +151,7 @@ export async function editProduct(
 }
 
 export async function uploadProductImg(id: string, formData: FormData) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.post(`/api/products/upload_image/${id}`, formData, {
       headers: {
@@ -174,7 +174,7 @@ export async function uploadProductImg(id: string, formData: FormData) {
 }
 
 export async function deleteProduct(id: string): Promise<ProductFromDB | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.delete(`/api/products/${id}`, {
       headers: {

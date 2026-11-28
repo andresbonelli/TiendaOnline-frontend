@@ -5,7 +5,7 @@ import api from "../services/api";
 import { OrderFromDB } from "@/utils/interfaces";
 
 export async function createOrder(order: any) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.post("/api/orders/", order, {
       headers: {
@@ -32,7 +32,7 @@ export async function createOrder(order: any) {
 }
 
 export async function completeOrder(id: string) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.put(
       `/api/orders/complete/${id}`,
@@ -65,7 +65,7 @@ export async function completeOrder(id: string) {
 }
 
 export async function cancelOrder(id: string) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.post("/api/orders/cancel/" + id, {
       headers: {
@@ -88,7 +88,7 @@ export async function cancelOrder(id: string) {
 }
 
 export async function getUserOrders(id: string): Promise<OrderFromDB[] | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.get(`api/orders/get_by_customer/${id}`, {
       headers: {

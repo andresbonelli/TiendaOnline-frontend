@@ -9,20 +9,21 @@ import { UserFromDB } from "../utils/interfaces";
 const secretKey = process.env.SECRET_KEY;
 const encodedKey = new TextEncoder().encode(secretKey);
 
-export function createSession({
+export async function createSession({
   access_token,
   refresh_token,
 }: {
   access_token: string;
   refresh_token: string;
 }) {
-  cookies().set("access_token_cookie", access_token, {
+  const cookieStore = await cookies();
+  cookieStore.set("access_token_cookie", access_token, {
     secure: process.env.NODE_ENV === "production",
     httpOnly: true,
     sameSite: "lax",
     path: "/",
   });
-  cookies().set("refresh_token_cookie", refresh_token, {
+  cookieStore.set("refresh_token_cookie", refresh_token, {
     secure: process.env.NODE_ENV === "production",
     httpOnly: true,
     sameSite: "lax",
@@ -32,7 +33,7 @@ export function createSession({
 }
 /*
 async function refreshSession(): Promise<UserFromDB | any> {
-  const refreshCookie = cookies().get("refresh_token_cookie");
+  const refreshCookie = (await cookies()).get("refresh_token_cookie");
   if (!refreshCookie) return null;
   try {
     console.log("refreshing...");
@@ -66,7 +67,7 @@ async function refreshSession(): Promise<UserFromDB | any> {
 */
 
 export async function verifySession(): Promise<UserFromDB | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   if (!cookie) return null;
   try {
     const { payload } = await jwtVerify(cookie.value, encodedKey, {
@@ -79,7 +80,8 @@ export async function verifySession(): Promise<UserFromDB | any> {
   }
 }
 
-export function deleteSession() {
-  cookies().delete("access_token_cookie");
-  cookies().delete("refresh_token_cookie");
+export async function deleteSession() {
+  const cookieStore = await cookies();
+  cookieStore.delete("access_token_cookie");
+  cookieStore.delete("refresh_token_cookie");
 }
