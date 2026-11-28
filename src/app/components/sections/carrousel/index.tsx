@@ -16,7 +16,7 @@ export default function Carrousel({ images }: { images: StaticImageData[] }) {
   return (
     <section
       id="carrousel"
-      className="relative hidden place-self-center md:block w-screen overflow-hidden "
+      className="relative hidden md:block w-full overflow-hidden"
     >
       <div
         style={{
@@ -26,19 +26,29 @@ export default function Carrousel({ images }: { images: StaticImageData[] }) {
         className={`flex flex-row transition-transform duration-500 ease-in-out`}
       >
         {images.map((image, index) => {
-          return <Image key={index} src={image} alt={`slide-${index}`} />;
+          return (
+            <div key={index} className="w-full shrink-0 grow-0 basis-full">
+              <Image
+                src={image}
+                alt={`slide-${index}`}
+                priority={index === 0}
+                sizes="100vw"
+                className="block w-full h-auto object-cover"
+              />
+            </div>
+          );
         })}
       </div>
       <CarrouselArrow
         isDisabled={currentIndex === images.length - 1}
         onPress={handlePrev}
-        xOffset="left-20"
+        xOffset="left-4 lg:left-10 xl:left-20"
         direction=""
       />
       <CarrouselArrow
         isDisabled={currentIndex === 0}
         onPress={handleNext}
-        xOffset="right-20"
+        xOffset="right-4 lg:right-10 xl:right-20"
         direction="rotate-180"
       />
       {/* <h1 className="text-5xl text-center">{currentIndex}</h1> */}

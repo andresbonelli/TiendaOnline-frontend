@@ -61,18 +61,18 @@ export default function ProductDetailsComponent({
       className="w-screen place-self-center
                    flex flex-col justify-center place-items-center
                    bg-white py-10 
-                   2xl:px-80 xl:px-60 lg:px-40 md:px-20 px-3 mb-5"
+                   2xl:px-80 xl:px-24 lg:px-12 md:px-8 px-3 mb-5"
     >
       <h1 className="w-full text-left text-red text-lg font-MontserratLight ">
         {category?.toUpperCase()}
       </h1>
       <div
         id="product-details-layout"
-        className="w-full sm:h-[500px] flex flex-col sm:flex-row justify-between gap-5"
+        className="w-full lg:h-[500px] flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap justify-between gap-5"
       >
         <div
           id="image-list"
-          className="flex flex-row sm:flex-col justify-between gap-2 h-80 sm:h-full sm:w-2/12 overflow-auto "
+          className="flex flex-row lg:flex-col justify-between sm:justify-start lg:justify-between gap-2 h-80 sm:h-auto lg:h-full sm:w-full lg:w-2/12 sm:order-last lg:order-none overflow-auto "
         >
           {product.details?.image_list && (
             <>
@@ -82,7 +82,7 @@ export default function ProductDetailsComponent({
                   src={img}
                   width={200}
                   height={200}
-                  className="object-scale-down  sm:h-1/3 cursor-pointer"
+                  className="object-scale-down lg:h-1/3 sm:max-lg:h-28 sm:max-lg:w-28 cursor-pointer"
                   alt={name + "img" + index}
                   onClick={() => setShowImage(img)}
                 ></Image>
@@ -92,7 +92,7 @@ export default function ProductDetailsComponent({
         </div>
         <div
           id="main-image"
-          className="w-1/2 hidden sm:flex flex-row justify-center place-items-center "
+          className="w-1/2 hidden sm:flex sm:w-5/12 sm:h-[420px] lg:w-1/2 lg:h-auto flex-row justify-center place-items-center "
         >
           <Image
             src={showImage}
@@ -104,7 +104,7 @@ export default function ProductDetailsComponent({
         </div>
         <div
           id="details"
-          className="flex flex-col justify-between text-left px-3 sm:w-4/12 max-h-full gap-2 "
+          className="flex flex-col justify-between text-left px-3 sm:flex-1 sm:min-w-0 lg:flex-none lg:w-4/12 max-h-full gap-2 "
         >
           <h1 className="w-full font-MontserratSemibold text-xl">{name}</h1>
           <p className="text-sm">{description}</p>

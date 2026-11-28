@@ -9,9 +9,9 @@ export default function CartPage() {
   const { cart, totalItems, totalPrice } = useCart();
 
   return (
-    <div className="flex md:flex-row flex-col">
-      <div id="products-container" className="md:w-2/3 pt-10">
-        <div className="md:w-11/12 flex flex-col bg-white shadow-xl gap-5 pt-5 pb-8">
+    <div className="flex xl:flex-row flex-col">
+      <div id="products-container" className="xl:w-2/3 pt-10">
+        <div className="w-full xl:w-11/12 flex flex-col bg-white shadow-xl gap-5 pt-5 pb-8">
           <h2 className="w-full text-xl text-left pl-8 text-red">
             Carrito de compras{totalItems === 0 && " vacío"}
           </h2>
@@ -24,7 +24,7 @@ export default function CartPage() {
           })}
         </div>
       </div>
-      <div className="md:w-1/3 flex flex-col justify-start place-items-end min-h-screen py-10 gap-5">
+      <div className="xl:w-1/3 flex flex-col justify-start place-items-end min-h-screen md:min-h-0 xl:min-h-screen py-10 gap-5">
         {totalItems > 0 && (
           <div
             id="cart-summary-container"
