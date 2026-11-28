@@ -20,7 +20,7 @@ export default function ProductGridComponent({
     >
       <div
         id="products-list"
-        className="flex flex-row flex-wrap justify-around py-10 gap-5"
+        className="w-full flex flex-row flex-wrap justify-around py-10 gap-5 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(18rem,1fr))] sm:justify-items-center"
       >
         {products.slice(0, sliceIndex).map((product) => {
           return (

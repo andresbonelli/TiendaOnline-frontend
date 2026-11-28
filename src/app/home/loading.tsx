@@ -4,7 +4,7 @@ export default function Loading() {
         {/* Carousel skeleton */}
         <div className="w-full h-[300px] bg-gray-200 rounded" />
   
-        <div className="flex flex-col 2xl:px-80 xl:px-60 lg:px-40 md:px-20 px-3 mb-5 gap-8 mt-8">
+        <div className="flex flex-col 2xl:px-80 xl:px-24 lg:px-12 md:px-8 px-3 mb-5 gap-8 mt-8">
           {/* Product grid skeleton */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (

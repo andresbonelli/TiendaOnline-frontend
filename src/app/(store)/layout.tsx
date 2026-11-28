@@ -13,7 +13,7 @@ export default function StoreLayout({
       <main className="flex flex-col min-h-screen sm:mt-[135px] mt-[150px] ">
         <div
           id="main-sections"
-          className="flex flex-col 2xl:px-80 xl:px-60 lg:px-40 md:px-20 px-3 mb-5"
+          className="flex flex-col 2xl:px-80 xl:px-24 lg:px-12 md:px-8 px-3 mb-5"
         >
           {children}
         </div>

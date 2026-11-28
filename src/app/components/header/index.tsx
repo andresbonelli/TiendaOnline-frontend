@@ -20,7 +20,7 @@ export default async function Header() {
         className="bg-background
                    flex flex-row justify-between place-items-center
                    w-full sm:gap-3 h-[100px]
-                   xl:px-60 lg:px-40 md:px-20 px-5 sm:py-8 py-5"
+                   2xl:px-60 xl:px-24 lg:px-12 md:px-8 px-5 sm:py-8 py-5"
       >
         {/* LOGO */}
         <Link href="/">
@@ -37,7 +37,7 @@ export default async function Header() {
             </div>
           </div>
         </Link>
-        <div className="hidden sm:block">
+        <div className="hidden sm:block flex-1 min-w-0 lg:flex-none">
           <SearchBar />
         </div>
         {/* Right Side Links */}

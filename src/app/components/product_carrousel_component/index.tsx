@@ -24,7 +24,7 @@ export default function ProductCarrouselComponent({
 
   return (
     <>
-      <div className="sm:overflow-hidden overflow-scroll">
+      <div className="overflow-scroll xl:overflow-hidden">
         <div
           id="ofertas-cards-container"
           style={{ transform: `translateX(-${currentIndex * 25}%)` }}
@@ -35,7 +35,7 @@ export default function ProductCarrouselComponent({
               <Link
                 href={`/products/${product.id}`}
                 key={product.id}
-                className="w-1/4"
+                className="w-1/4 sm:w-72 sm:shrink-0 xl:w-1/4 xl:shrink xl:[&>div]:w-full xl:[&>div]:max-w-72"
               >
                 <ProductCard product={product} />
               </Link>
@@ -45,13 +45,13 @@ export default function ProductCarrouselComponent({
       </div>
       <CarrouselArrow
         onPress={handlePrev}
-        xOffset="-left-16"
+        xOffset="max-xl:hidden -left-16"
         direction=""
         isDisabled={currentIndex === products.length - 3}
       />
       <CarrouselArrow
         onPress={handleNext}
-        xOffset="-right-16"
+        xOffset="max-xl:hidden -right-16"
         direction="rotate-180"
         isDisabled={currentIndex === 0}
       />
