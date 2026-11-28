@@ -5,14 +5,14 @@ import EyeIcon from "@/app/components/icons/Eye";
 import LockIcon from "@/app/components/icons/Lock";
 import Loader from "@/app/components/loader";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useState, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 
 export default function ResetPassword() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const email = searchParams.get("email");
-  const [state, action] = useFormState(resetPassword, undefined);
+  const [state, action] = useActionState(resetPassword, undefined);
   const [showPassword, setShowPassword] = useState(false);
 
   return (

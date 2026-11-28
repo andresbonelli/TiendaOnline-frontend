@@ -1,12 +1,13 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { forgotPassword } from "@/actions/forgotPassword";
 import EmailIcon from "../../icons/Email";
 import Loader from "../../loader";
 
 export function ForgotPasswordForm() {
-  const [state, action] = useFormState(forgotPassword, undefined);
+  const [state, action] = useActionState(forgotPassword, undefined);
 
   return (
     <form action={action} className=" flex flex-col justify-between gap-5">

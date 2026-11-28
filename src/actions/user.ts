@@ -8,7 +8,7 @@ import { AdminUserInfoDto, UserFromDB, UserInfoDto } from "../utils/interfaces";
 export async function createUser(
   userInfo: AdminUserInfoDto
 ): Promise<UserFromDB | any> {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.post("/api/Users/", userInfo, {
       headers: {
@@ -35,7 +35,7 @@ export async function updateUserInfo(
   userInfo: UserInfoDto | AdminUserInfoDto,
   makingAdmin?: boolean
 ) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   const url = makingAdmin ? `/api/Users/make_admin/${id}` : `/api/Users/${id}`;
   try {
     const res = await api.put(url, userInfo, {
@@ -59,7 +59,7 @@ export async function updateUserInfo(
 }
 
 export async function uploadUserProfileImg(id: string, formData: FormData) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.post(`/api/Users/upload_image/${id}`, formData, {
       headers: {
@@ -82,7 +82,7 @@ export async function uploadUserProfileImg(id: string, formData: FormData) {
 }
 
 export async function getUser(id: string) {
-  const cookie = cookies().get("access_token_cookie");
+  const cookie = (await cookies()).get("access_token_cookie");
   try {
     const res = await api.get(`/api/Users/${id}`, {
       headers: {

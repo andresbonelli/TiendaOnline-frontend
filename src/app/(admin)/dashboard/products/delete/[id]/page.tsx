@@ -6,9 +6,10 @@ import Image from "next/image";
 export default async function EditProductPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const response = await api.get(`/api/products/${params.id}`);
+  const { id } = await params;
+  const response = await api.get(`/api/products/${id}`);
   const product: ProductFromDB = await response.data;
 
   return (

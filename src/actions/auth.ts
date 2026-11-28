@@ -79,7 +79,7 @@ export async function login(state: LoginFormState, formData: FormData) {
 
     if (res.status === 200) {
       console.log(res.data);
-      createSession(res.data);
+      await createSession(res.data);
       redirect("/");
     } else {
       console.error(res.data);
@@ -94,6 +94,6 @@ export async function login(state: LoginFormState, formData: FormData) {
 }
 
 export async function logout() {
-  deleteSession();
+  await deleteSession();
   redirect("/");
 }
